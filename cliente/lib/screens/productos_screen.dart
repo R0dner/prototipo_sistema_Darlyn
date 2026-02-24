@@ -4,6 +4,7 @@ import '../providers/producto_provider.dart';
 import '../models/producto.dart';
 import 'agregar_producto_screen.dart';
 import 'editar_producto_screen.dart';
+import 'ajustar_stock_screen.dart';
 
 class ProductosScreen extends StatelessWidget {
   const ProductosScreen({super.key});
@@ -139,41 +140,58 @@ class ProductosScreen extends StatelessWidget {
                     ],
                   ),
                   trailing: PopupMenuButton<String>(
-                    onSelected: (value) async {
-                      if (value == 'editar') {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => EditarProductoScreen(producto: producto),
+                      onSelected: (value) async {
+                        if (value == 'editar') {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => EditarProductoScreen(producto: producto),
+                            ),
+                          );
+                        } else if (value == 'ajustar') {  // ← NUEVA OPCIÓN
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => AjustarStockScreen(producto: producto),
+                            ),
+                          );
+                        } else if (value == 'eliminar') {
+                          _mostrarDialogoEliminar(context, provider, producto);
+                        }
+                      },
+                      itemBuilder: (context) => [
+                        const PopupMenuItem(
+                          value: 'editar',
+                          child: Row(
+                            children: [
+                              Icon(Icons.edit, color: Colors.blue),
+                              SizedBox(width: 8),
+                              Text('Editar'),
+                            ],
                           ),
-                        );
-                      } else if (value == 'eliminar') {
-                        _mostrarDialogoEliminar(context, provider, producto);
-                      }
-                    },
-                    itemBuilder: (context) => [
-                      const PopupMenuItem(
-                        value: 'editar',
-                        child: Row(
-                          children: [
-                            Icon(Icons.edit, color: Colors.blue),
-                            SizedBox(width: 8),
-                            Text('Editar'),
-                          ],
                         ),
-                      ),
-                      const PopupMenuItem(
-                        value: 'eliminar',
-                        child: Row(
-                          children: [
-                            Icon(Icons.delete, color: Colors.red),
-                            SizedBox(width: 8),
-                            Text('Eliminar'),
-                          ],
+                        const PopupMenuItem(  // ← NUEVO ÍTEM
+                          value: 'ajustar',
+                          child: Row(
+                            children: [
+                              Icon(Icons.tune, color: Colors.green),
+                              SizedBox(width: 8),
+                              Text('Ajustar Stock'),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
+                        const PopupMenuItem(
+                          value: 'eliminar',
+                          child: Row(
+                            children: [
+                              Icon(Icons.delete, color: Colors.red),
+                              SizedBox(width: 8),
+                              Text('Eliminar'),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                 ),
               );
             },

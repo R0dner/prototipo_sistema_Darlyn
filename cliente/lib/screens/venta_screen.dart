@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../providers/producto_provider.dart';
 import '../models/producto.dart';
 import '../services/api_service.dart';
+import '../providers/auth_provider.dart';
 
 class VentaScreen extends StatefulWidget {
   const VentaScreen({super.key});
@@ -281,7 +282,12 @@ class _VentaScreenState extends State<VentaScreen> {
     setState(() => _isLoading = true);
 
     try {
-      // Preparar datos para enviar
+      final authProvider = Provider.of<AuthProvider>(context, listen: false);
+      
+      if (authProvider.token == null) {
+        throw Exception('No hay sesión activa');
+      }
+
       final productosVendidos = _carrito.map((item) {
         return {
           'id': item['id'],
@@ -289,30 +295,31 @@ class _VentaScreenState extends State<VentaScreen> {
         };
       }).toList();
 
-      // Registrar venta en el backend
-      final resultado = await _apiService.registrarVenta(productosVendidos);
+      // Pasar el token al método
+      final resultado = await _apiService.registrarVenta(
+        productosVendidos, 
+        authProvider.token!,
+      );
 
       if (context.mounted) {
-        // Recargar productos para actualizar stock
         await Provider.of<ProductoProvider>(context, listen: false)
             .cargarProductos();
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('✅ Venta registrada: ${resultado['message']}'),
+            content: Text('✅ ${resultado['message']}'),
             backgroundColor: Colors.green,
             duration: const Duration(seconds: 3),
           ),
         );
 
-        // Limpiar carrito
         setState(() {
           _carrito.clear();
         });
       }
     } catch (e) {
       if (context.mounted) {
-        _mostrarError(e.toString());
+        _mostrarError(e.toString().replaceAll('Exception: ', ''));
       }
     } finally {
       if (context.mounted) {

@@ -45,6 +45,7 @@ class DashboardProvider extends ChangeNotifier {
     try {
       _stats = await _apiService.getDashboardStats();
     } catch (e) {
+      print('Error específico en cargarStats: $e');
       throw Exception('Error cargando estadísticas: $e');
     }
   }
@@ -54,6 +55,7 @@ class DashboardProvider extends ChangeNotifier {
     try {
       _productosBajoStock = await _apiService.getProductosBajoStock(10);
     } catch (e) {
+      print('Error específico en cargarProductosBajoStock: $e');
       throw Exception('Error cargando productos bajo stock: $e');
     }
   }

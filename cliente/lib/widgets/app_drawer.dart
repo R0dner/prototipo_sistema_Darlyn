@@ -1,3 +1,5 @@
+// lib/widgets/app_drawer.dart
+
 import 'package:flutter/material.dart';
 
 class AppDrawer extends StatelessWidget {
@@ -91,22 +93,28 @@ class AppDrawer extends StatelessWidget {
                   ),
                   _buildDrawerItem(
                     index: 4,
-                    icon: Icons.assessment,
-                    title: 'Reportes',
+                    icon: Icons.people, // ← Cambiar a Icons.people para Usuarios
+                    title: 'Usuarios',   // ← Cambiar título a Usuarios
                     isSelected: selectedIndex == 4,
+                  ),
+                  _buildDrawerItem(
+                    index: 5,
+                    icon: Icons.assessment, // ← Mover Assessment a Reportes
+                    title: 'Reportes',       // ← Mover Reportes aquí
+                    isSelected: selectedIndex == 5,
                   ),
                   const Divider(height: 32, thickness: 1),
                   _buildDrawerItem(
-                    index: 5,
+                    index: 6,
                     icon: Icons.settings,
                     title: 'Configuración',
-                    isSelected: selectedIndex == 5,
+                    isSelected: selectedIndex == 6,
                   ),
                   _buildDrawerItem(
-                    index: 6,
+                    index: 7,
                     icon: Icons.help,
                     title: 'Ayuda',
-                    isSelected: selectedIndex == 6,
+                    isSelected: selectedIndex == 7,
                   ),
                 ],
               ),

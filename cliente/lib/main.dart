@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'providers/producto_provider.dart';
 import 'providers/dashboard_provider.dart';
+import 'providers/auth_provider.dart'; // ← IMPORTANTE: Agregar esta importación
 import 'screens/dashboard_screen.dart';
+import 'providers/movimiento_provider.dart';
 
 void main() {
   runApp(const MyApp());
@@ -17,8 +19,14 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        // AuthProvider debe ir PRIMERO
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+        
+        // Estos providers pueden depender de AuthProvider
         ChangeNotifierProvider(create: (_) => ProductoProvider()..cargarProductos()),
         ChangeNotifierProvider(create: (_) => DashboardProvider()..cargarDashboard()),
+        // En MultiProvider, agrega:
+        ChangeNotifierProvider(create: (_) => MovimientoProvider()..cargarMovimientos()),
       ],
       child: MaterialApp(
         title: 'Sistema de Inventario Profesional',
